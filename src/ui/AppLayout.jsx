@@ -24,7 +24,6 @@ function AppLayout() {
         const data = await res.json();
         setProducts(data);
         setIsLoading(false);
-        console.log(data);
       } catch (err) {
         console.error(err.message);
       }
@@ -58,7 +57,7 @@ function AppLayout() {
 
   const filteredProducts = products
     .filter((product) =>
-      selectedCategory === "all" ? true : product.category === selectedCategory
+      selectedCategory === "all" ? true : product.category === selectedCategory,
     )
     .filter((p) => p.title.toLowerCase().includes(searchQuerry.toLowerCase()));
 
